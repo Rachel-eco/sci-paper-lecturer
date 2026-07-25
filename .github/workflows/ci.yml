@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    name: Validate Skill
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required files exist
+        run: |
+          missing=0
+          for f in SKILL.md README.md LICENSE evals/evals.json references/lecture-template.md references/life-science-glossary.md; do
+            if [ ! -f "$f" ]; then
+              echo "::error::Missing required file: $f"
+              missing=1
+            else
+              echo "OK: $f"
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then exit 1; fi
+
+      - name: Validate evals.json
+        run: python3 -c "import json,sys; json.load(open('evals/evals.json')); print('evals.json: valid JSON')"
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          head -1 SKILL.md | grep -q '^---' || { echo "::error::SKILL.md missing frontmatter delimiter"; exit 1; }
+          echo "SKILL.md frontmatter: OK"
+
+      - name: Check SKILL.md not empty
+        run: |
+          size=$(stat -c%s SKILL.md)
+          if [ "$size" -lt 100 ]; then
+            echo "::error::SKILL.md too small ($size bytes)"
+            exit 1
+          fi
+          echo "SKILL.md size: ${size} bytes"
