@@ -1,0 +1,113 @@
+{
+  "skill": "sci-paper-lecturer",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": "E1",
+      "name": "PDF输入-结构化提取",
+      "description": "用户提供PDF论文，技能能正确读取并提取五段式结构化信息",
+      "input": "上传一篇生态学PDF论文（如Lotka-Volterra捕食模型实证研究）",
+      "expected_output": {
+        "sections": ["背景", "科学问题", "方法", "结果", "结论"],
+        "each_section_non_empty": true,
+        "data_matches_paper": true
+      },
+      "pass_criteria": "五个段落均有内容，且数据与论文原文一致",
+      "fail_criteria": "任一段落为空，或数据与原文不符"
+    },
+    {
+      "id": "E2",
+      "name": "DOI输入-论文获取与提取",
+      "description": "用户提供DOI，技能能联网获取论文并提取结构化信息",
+      "input": "DOI: 10.1111/ele.14029",
+      "expected_output": {
+        "paper_retrieved": true,
+        "sections_extracted": 5,
+        "title_matches_doi": true
+      },
+      "pass_criteria": "成功获取论文，五段提取完整，标题与DOI对应",
+      "fail_criteria": "获取失败或提取不完整"
+    },
+    {
+      "id": "E3",
+      "name": "通俗化转译-术语保留与注释",
+      "description": "通俗化时保留规范术语，首次出现加通俗解释",
+      "input": "论文中含'species richness', 'competitive exclusion', 'null model'等术语",
+      "expected_output": {
+        "terms_preserved": true,
+        "first_occurrence_has_annotation": true,
+        "no_colloquial_degradation": true
+      },
+      "pass_criteria": "规范术语保留，首次出现有括号通俗解释，无过度口语化",
+      "fail_criteria": "术语被替换为非规范表达，或缺少通俗解释"
+    },
+    {
+      "id": "E4",
+      "name": "PPT生成-五段完整性",
+      "description": "生成的PPT包含完整的五段式结构，每段至少1页",
+      "input": "任意生命科学论文",
+      "expected_output": {
+        "total_pages": {"min": 12, "max": 18},
+        "background_pages": {"min": 1},
+        "question_pages": {"min": 1},
+        "methods_pages": {"min": 1},
+        "results_pages": {"min": 1},
+        "conclusion_pages": {"min": 1}
+      },
+      "pass_criteria": "总页数12-18，五段各有至少1页",
+      "fail_criteria": "页数超范围或任一段落缺失"
+    },
+    {
+      "id": "E5",
+      "name": "PPT动画-有目的性",
+      "description": "PPT中的动画服务于理解，非纯装饰",
+      "input": "任意论文",
+      "expected_output": {
+        "has_step_reveal": true,
+        "has_flow_animation": true,
+        "has_data_animation": true,
+        "no_pure_decoration": true
+      },
+      "pass_criteria": "包含逐步显示、流程展开、数据呈现三类动画，无纯装饰动画",
+      "fail_criteria": "缺少必要动画或存在无意义装饰动画"
+    },
+    {
+      "id": "E6",
+      "name": "作者标注-Rachel-eco",
+      "description": "PPT封面和页脚均含Rachel-eco标注",
+      "input": "任意论文",
+      "expected_output": {
+        "cover_has_rachel_eco": true,
+        "footer_has_rachel_eco": true
+      },
+      "pass_criteria": "封面和页脚均有Rachel-eco",
+      "fail_criteria": "任一处缺失标注"
+    },
+    {
+      "id": "E7",
+      "name": "数据准确性-禁止臆造",
+      "description": "PPT中所有数据与论文原文一致，无AI自行补充内容",
+      "input": "含具体统计结果的论文（p值、均值、效应量等）",
+      "expected_output": {
+        "all_data_from_paper": true,
+        "no_ai_fabrication": true,
+        "no_rounding_without_note": true
+      },
+      "pass_criteria": "所有数据与原文一致，无臆造，无擅自四舍五入",
+      "fail_criteria": "数据与原文不符或存在臆造内容"
+    },
+    {
+      "id": "E8",
+      "name": "跨学科适用-分子生物学论文",
+      "description": "技能同样适用于分子生物学论文",
+      "input": "一篇CRISPR基因编辑相关论文PDF",
+      "expected_output": {
+        "sections_extracted": 5,
+        "terms_from_glossary": true,
+        "ppt_generated": true
+      },
+      "pass_criteria": "五段提取完整，术语使用glossary中的规范表达，PPT成功生成",
+      "fail_criteria": "提取不完整或术语不规范"
+    }
+  ]
+}
