@@ -27,7 +27,8 @@ jobs:
           if [ "$missing" -eq 1 ]; then exit 1; fi
 
       - name: Validate evals.json
-        run: python3 -c "import json,sys; json.load(open('evals/evals.json')); print('evals.json: valid JSON')"
+        run: |
+          python3 -c "import json,sys; json.load(open('evals/evals.json')); print('evals.json: valid JSON')"
 
       - name: Validate SKILL.md frontmatter
         run: |
