@@ -2,6 +2,7 @@
 
 > An AI agent skill that transforms scientific papers into structured lecture PPTs for undergraduate teaching.
 
+[![CI](https://github.com/Rachel-eco/sci-paper-lecturer/actions/workflows/ci.yml/badge.svg)](https://github.com/Rachel-eco/sci-paper-lecturer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-green.svg)]()
 
@@ -218,6 +219,7 @@ This project is licensed under the [MIT License](LICENSE).
 
 > AI 智能体技能：将科学论文自动转化为结构化讲授PPT，面向本科生教学。
 
+[![CI](https://github.com/Rachel-eco/sci-paper-lecturer/actions/workflows/ci.yml/badge.svg)](https://github.com/Rachel-eco/sci-paper-lecturer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-green.svg)]()
 
